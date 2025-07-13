@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/favicon.jpg" type="images/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geo:ital@0;1&display=swap" rel="stylesheet">
+    <title>Snake Game</title>
+</head>
+<body>
+    <div id="explosion">
+        <span style="--x:30px; --y:-40px;" class="dot"></span>
+        <span style="--x:-25px; --y:35px;" class="dot"></span>
+        <span style="--x:50px; --y:10px;" class="dot"></span>
+        <span style="--x:-45px; --y:-20px;" class="dot"></span>
+        <span style="--x:20px; --y:50px;" class="dot"></span>
+        <span style="--x:-35px; --y:45px;" class="dot"></span>
+        <span style="--x:40px; --y:-30px;" class="dot"></span>
+        <span style="--x:-50px; --y:5px;" class="dot"></span>
+        <span style="--x:15px; --y:-50px;" class="dot"></span>
+        <span style="--x:-20px; --y:-45px;" class="dot"></span>
+        <span style="--x:25px; --y:55px;" class="dot"></span>
+        <span style="--x:-30px; --y:-55px;" class="dot"></span>
+        <span style="--x:55px; --y:25px;" class="dot"></span>
+        <span style="--x:-55px; --y:-25px;" class="dot"></span>
+        <span style="--x:35px; --y:-45px;" class="dot"></span>
+        <span style="--x:-40px; --y:50px;" class="dot"></span>
+        <span style="--x:45px; --y:40px;" class="dot"></span>
+        <span style="--x:-45px; --y:-35px;" class="dot"></span>
+        <span style="--x:20px; --y:-35px;" class="dot"></span>
+        <span style="--x:-25px; --y:40px;" class="dot"></span>
+    </div>
+    <div id="sideBar">
+        <p id="length">02</p>
+        <input type="range" min="600" max="800" value="730" class="slider" id="slider">
+    </div>
+    <div id="container">
+        <div class="snake" id="part1">
+        </div>
+        <div id="apple"></div>
+    </div>
+    <div id="endOverlay">
+        <div id="inside">
+            <h2 class="end">Game Over</h2>
+            <p class="end">Length: <span id="showScore"></span></p>
+            <button id="replayButton" onclick="replay()">Replay</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

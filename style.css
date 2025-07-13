@@ -1,0 +1,178 @@
+body {
+    overflow: hidden;
+    background: #1e1e22;
+}
+
+#container {
+    display: grid;
+    grid-template-columns: repeat(21, 1fr);
+    grid-template-rows: repeat(21, 1fr);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 0.5px solid #28282c;
+}
+
+.tile {
+    height: 25px;
+    width: 25px;
+    border: 1px solid #28282c;
+    display: flex;
+    justify-content: center;
+}
+
+.snake {
+    background-color: #D7D9DA;
+    border: none;
+    position: absolute;
+    height: 25px;
+    width: 25px;
+}
+
+#apple {
+    background-color: #F500F5;
+    box-shadow: 0 0 15px #F500F5;
+    border: none;
+    position: absolute;
+    height: 25px;
+    width: 25px;
+}
+
+img {
+    height: 100%;
+    width: 100%;
+}
+
+#sideBar {
+    height: 100%;
+    width: 25%;
+    position: absolute;
+}
+
+.slider::-webkit-slider-thumb{
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    background: #F500F5;
+    cursor: pointer;
+}
+
+.slider {
+    appearance: none;
+    width: 100%;
+    height: 25px;
+    background: #d3d3d3;
+    outline: none;
+}
+  
+.slider::-moz-range-thumb {
+    width: 25px;
+    height: 25px;
+    background: #F500F5;
+    cursor: pointer;
+}
+
+#inside {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#part1 {
+    background: #F5F5F5;
+}
+
+#length {
+    font-family: "Geo", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #fff;
+    font-size: 100px;
+    margin: 0;
+}
+
+.dot {
+    display: none;
+    position: absolute;
+    transform: translate(0, 0);
+    width: 8px;
+    height: 8px;
+    background: #F500F5;
+    border-radius: 50%;
+    box-shadow: 0 0 5px 1px #F500F5aa;
+    z-index: 1000;
+}
+
+.explode {
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    from {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translate(var(--x), var(--y)) scale(0.5);
+        opacity: 0;
+    }
+}
+
+.end {
+    font-family: "Geo", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #fff;
+    font-size: 40px;
+    margin: 0;
+}
+
+#replayButton {
+    padding: 10px;
+    margin-top: 10px;
+    background-color: #F500F5;
+    box-shadow: 0 0 15px #F500F5;
+    border: none;
+    border-radius: 20px;
+    width: 130px;
+    transition: 0.4s;
+    color: #28282c;
+}
+
+#replayButton:hover {
+    scale: 1.1;
+}
+
+#endOverlay {
+    --border-angle: 0deg;
+    border-radius: 30px;
+    text-align: center;
+    padding: 20px;
+    width: 350px;
+    height: 230px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    animation: border-angle-rotate 3s infinite linear;
+    border: 0.5rem solid transparent;
+    background: linear-gradient(#28282c, #28282c) padding-box, conic-gradient(from var(--border-angle), #28282c 50%, #F500F5) border-box;
+}
+
+@keyframes border-angle-rotate {
+    from {
+        --border-angle: 0deg;
+    }
+    to {
+        --border-angle: 360deg;
+    }
+}
+
+@property --border-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
