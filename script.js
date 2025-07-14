@@ -169,6 +169,9 @@ document.addEventListener("keydown", function(event) {
             canTurn = false;
         }
     }
+    if (playing == false && event.key === ' ') {
+        replay();
+    }
 });
 
 document.getElementById('tile262').appendChild(document.getElementById('part1'));
